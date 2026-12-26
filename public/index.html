@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic-Tac-Toe Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b1d6e;--tray:#1d1250;--tile:#4a35a8;--x:#ff6b6b;--o:#3ee6c1;--sun:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#4a35a8,var(--bg) 60%);color:#fff;font:18px Fredoka,system-ui,sans-serif}
+main{max-width:420px;margin:auto;padding:24px 16px;text-align:center}
+h1{font-size:2.4rem;margin:0 0 16px;text-shadow:0 5px 0 var(--tray)}
+.hero{display:flex;justify-content:center;gap:20px}.hero svg{width:90px;animation:bob 2s ease-in-out infinite alternate}
+.hero svg+svg{animation-delay:-1s}@keyframes bob{to{transform:translateY(-12px) rotate(8deg)}}
+input,button{font:inherit;border:0;border-radius:14px;padding:12px 16px;width:100%;margin-top:10px}
+button{background:var(--sun);color:var(--tray);font-weight:700;cursor:pointer;box-shadow:0 5px 0 #b88f00}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b88f00}
+:focus-visible{outline:3px solid #fff}
+.players{display:flex;gap:10px;margin:12px 0}
+.p{flex:1;background:var(--tray);border-radius:14px;padding:8px;border:3px solid transparent;overflow:hidden}
+.p svg{width:36px}.p.on{border-color:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--tray);padding:12px;border-radius:24px}
+.cell{aspect-ratio:1;margin:0;padding:14%;background:var(--tile);box-shadow:0 5px 0 #2f2075;border-radius:18px}
+.cell.win{background:var(--sun)}
+.cell svg{width:100%;display:block}
+.cell path,.cell circle{stroke-dasharray:200;animation:draw .4s ease-out}@keyframes draw{from{stroke-dashoffset:200}}
+ol{background:var(--tray);border-radius:14px;padding:12px 36px;text-align:left}
+canvas{position:fixed;inset:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body></html>
